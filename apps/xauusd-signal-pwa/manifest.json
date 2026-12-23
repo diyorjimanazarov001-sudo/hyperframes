@@ -1,0 +1,19 @@
+{
+  "name": "Oltin signal — XAUUSD",
+  "short_name": "Oltin signal",
+  "description": "XAUUSD uchun indikator signallari. Order yubormaydi.",
+  "lang": "uz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101416",
+  "theme_color": "#101416",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

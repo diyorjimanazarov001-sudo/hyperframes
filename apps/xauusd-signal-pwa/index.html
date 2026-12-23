@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101416" />
+    <meta
+      name="description"
+      content="XAUUSD uchun 5 daqiqalik indikator signallari. Order yubormaydi."
+    />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Oltin signal</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ALPARI MT5 UCHUN</p>
+          <h1>Oltin signal</h1>
+        </div>
+        <span class="timeframe">XAUUSD · 5m</span>
+      </header>
+
+      <section class="price-card" aria-label="Bozor narxi">
+        <div class="price-heading">
+          <span class="eyebrow">PUBLIC XAU SPOT</span>
+          <span id="connection" class="connection is-idle">
+            <span class="status-dot"></span>
+            To‘xtatilgan
+          </span>
+        </div>
+        <p id="price" class="price">—</p>
+        <p id="price-time" class="muted">Narx olinmagan</p>
+        <div class="button-row">
+          <button id="start-button" class="button button-primary" type="button">Signallarni boshlash</button>
+          <button id="stop-button" class="button button-secondary" type="button" disabled>To‘xtatish</button>
+        </div>
+      </section>
+
+      <section id="signal-card" class="signal-card signal-wait" aria-live="polite">
+        <p class="eyebrow">SO‘NGGI YOPILGAN 5M SHAM</p>
+        <h2 id="signal-title">Ma’lumot kutilmoqda</h2>
+        <p id="signal-detail" class="muted">
+          Narx oqimini boshlang. Ilova ochiq turganida shamlar yig‘iladi.
+        </p>
+      </section>
+
+      <section class="metrics" aria-label="Indikator ko‘rsatkichlari">
+        <article class="metric">
+          <span class="eyebrow">EMA 20</span>
+          <strong id="ema-fast">—</strong>
+        </article>
+        <article class="metric">
+          <span class="eyebrow">EMA 50</span>
+          <strong id="ema-slow">—</strong>
+        </article>
+        <article class="metric">
+          <span class="eyebrow">RSI 14</span>
+          <strong id="rsi">—</strong>
+        </article>
+      </section>
+
+      <section class="data-card">
+        <div class="data-row">
+          <span>Yig‘ilgan yopiq shamlar</span>
+          <strong id="candle-count">0 / 51</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <span id="warmup-progress" class="progress-value"></span>
+        </div>
+        <p id="data-message" class="muted">
+          Dastlabki signal uchun kamida 51 ta ketma-ket yopilgan sham kerak.
+        </p>
+        <p id="error-message" class="error-message" role="status" hidden></p>
+      </section>
+
+      <details class="method-card">
+        <summary>Qoidalar va cheklovlar</summary>
+        <ul>
+          <li>
+            BUY: EMA 20 yuqoriga kesishadi va RSI 50–70 oralig‘ida; SELL: EMA 20 pastga kesishadi
+            va RSI 30–50 oralig‘ida.
+          </li>
+          <li>Public narx Alpari MT5 kotirovkasidan farq qilishi yoki kechikishi mumkin.</li>
+          <li>Bepul manba tarixiy sham bermaydi: ilova kamida 4 soat 15 daqiqa ochiq turib ma’lumot yig‘adi.</li>
+          <li>Ilova ekran qulflansa, yopilsa yoki aloqa uzilsa, xavfsizlik uchun yig‘ilgan tarix qayta boshlanadi.</li>
+          <li>Bu moliyaviy maslahat emas. Ilova order ochmaydi va foydani kafolatlamaydi.</li>
+        </ul>
+        <button id="reset-button" class="text-button" type="button">Yig‘ilgan ma’lumotni o‘chirish</button>
+      </details>
+
+      <footer>
+        <p>Ma’lumot qurilmada saqlanadi. Broker paroli yoki API kaliti ishlatilmaydi.</p>
+      </footer>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
